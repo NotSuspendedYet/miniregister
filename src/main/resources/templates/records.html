@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>MiniRegister — список обращений</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f4f4f4; }
+    </style>
+</head>
+<body>
+
+<h1>MiniRegister — список обращений</h1>
+<p><a href="/records/new">Создать новое обращение</a></p>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Заголовок (Обращение)</th>
+        <th>Статус</th>
+        <th>Создано</th>
+    </tr>
+    <tr th:each="r : ${records}">
+        <td th:text="${r.id}">1</td>
+        <td th:text="${r.title}">Обращение студента</td>
+        <td th:text="${r.status}">NEW</td>
+        <td th:text="${r.createdAt}">2026-01-01T12:00</td>
+    </tr>
+</table>
+
+<hr/>
+<p>
+    Swagger UI: <code><a href="/swagger-ui.html" target="_blank">/swagger-ui.html</a></code><br/>
+    H2 Console: <code><a href="/h2-console" target="_blank">/h2-console</a></code>
+</p>
+
+</body>
+</html>
